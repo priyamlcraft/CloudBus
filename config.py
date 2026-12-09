@@ -11,14 +11,11 @@ IS_PRODUCTION = (
 
 
 class Config:
-
     SECRET_KEY = os.getenv("SECRET_KEY")
 
     if not SECRET_KEY:
         if IS_PRODUCTION:
-            raise RuntimeError(
-                "SECRET_KEY must be configured in production."
-            )
+            raise RuntimeError("SECRET_KEY must be configured in production.")
         SECRET_KEY = "cloudbus-local-development-key"
 
     SQLALCHEMY_DATABASE_URI = os.getenv(
@@ -27,18 +24,16 @@ class Config:
     )
 
     if SQLALCHEMY_DATABASE_URI.startswith("postgres://"):
-        SQLALCHEMY_DATABASE_URI = (
-            SQLALCHEMY_DATABASE_URI.replace(
-                "postgres://",
-                "postgresql://",
-                1
-            )
+        SQLALCHEMY_DATABASE_URI = SQLALCHEMY_DATABASE_URI.replace(
+            "postgres://", "postgresql+psycopg://", 1
+        )
+    elif SQLALCHEMY_DATABASE_URI.startswith("postgresql://"):
+        SQLALCHEMY_DATABASE_URI = SQLALCHEMY_DATABASE_URI.replace(
+            "postgresql://", "postgresql+psycopg://", 1
         )
 
     SQLALCHEMY_TRACK_MODIFICATIONS = False
-    SQLALCHEMY_ENGINE_OPTIONS = {
-        "pool_pre_ping": True
-    }
+    SQLALCHEMY_ENGINE_OPTIONS = {"pool_pre_ping": True}
 
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"
