@@ -160,4 +160,48 @@ CloudBus is designed with the following cloud-computing objectives:
 
 ## 🧪 Testing
 
-The
+The following application functions have been manually checked during development:
+
+User registration and login.
+
+Bus search.
+
+Seat selection and booking.
+
+Duplicate seat booking prevention.
+
+QR-code generation and ticket verification.
+
+Further testing under concurrent users and cloud deployment is required to evaluate production scalability.
+
+🔮 Future Enhancements
+
+Automatic cloud server provisioning and autoscaling.
+
+Online payment gateway integration.
+
+Email and SMS booking notifications.
+
+Live bus tracking.
+
+Digital bus passes.
+
+Advanced booking analytics.
+
+Improved monitoring and load testing.
+
+🎯 Project Objective
+
+To develop a reliable and scalable cloud-based bus booking platform that improves the traditional ticket reservation process through secure digital booking, accurate pricing, QR verification, and cloud infrastructure.
+
+👩‍💻 Developer
+
+Priya Mandal
+
+B.Tech – Information Technology
+
+GitHub: @priyamlcraft
+
+⭐ If you find this project useful, consider giving the repository a star.
+
+Project: CloudBus – Cloud-Based Bus Pass & Ticket Booking System
