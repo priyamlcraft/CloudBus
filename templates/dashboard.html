@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Dashboard | CloudBus</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-dark px-4">
+
+    <a class="navbar-brand fw-bold"
+       href="{{ url_for('dashboard') }}">
+        CloudBus
+    </a>
+
+    <div class="d-flex align-items-center gap-3">
+
+        <span class="text-white">
+            Welcome, {{ current_user.name }}
+        </span>
+
+        {% if current_user.is_admin %}
+            <a href="{{ url_for('admin.dashboard') }}"
+               class="btn btn-outline-light btn-sm">
+                Admin Dashboard
+            </a>
+        {% endif %}
+
+        <form method="POST"
+              action="{{ url_for('auth.logout') }}">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <button type="submit"
+                    class="btn btn-danger btn-sm">
+                Logout
+            </button>
+
+        </form>
+
+    </div>
+
+</nav>
+
+<main class="container py-5">
+
+    <div class="mb-4">
+        <h2 class="fw-bold">User Dashboard</h2>
+
+        <p class="text-muted">
+            Welcome to CloudBus. Book your journey easily
+            and manage your bus tickets.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Search Buses -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <h5 class="card-title">Search Buses</h5>
+
+                    <p class="card-text text-muted">
+                        Find buses between your preferred source
+                        and destination for any available journey date.
+                    </p>
+
+                    <a href="{{ url_for('bus.search_buses') }}"
+                       class="btn btn-primary">
+                        Search Now
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- My Bookings -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <h5 class="card-title">My Bookings</h5>
+
+                    <p class="card-text text-muted">
+                        View your booking history and access
+                        your confirmed bus tickets.
+                    </p>
+
+                    <a href="{{ url_for('booking.my_bookings') }}"
+                       class="btn btn-primary">
+                        View Bookings
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Ticket Verification -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <h5 class="card-title">Ticket Verification</h5>
+
+                    <p class="card-text text-muted">
+                        Verify a CloudBus ticket using its
+                        unique booking reference.
+                    </p>
+
+                    <form method="GET"
+                          action="{{ url_for('booking.verify_ticket_search') }}">
+
+                        <input type="text"
+                               name="reference"
+                               class="form-control mb-3"
+                               placeholder="Enter booking reference"
+                               maxlength="40"
+                               required>
+
+                        <button type="submit"
+                                class="btn btn-primary">
+                            Verify Ticket
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Travel Information -->
+    <div class="card shadow-sm mt-5">
+        <div class="card-body">
+
+            <h5 class="fw-bold">Travel with CloudBus</h5>
+
+            <p class="text-muted mb-0">
+                Search available journeys, select your preferred
+                seats and manage your bookings from one place.
+            </p>
+
+        </div>
+    </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</body>
+</html>

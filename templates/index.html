@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudBus | Smart Bus Booking</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/">CloudBus</a>
+        <div>
+            <a href="/login" class="btn btn-outline-light me-2">Login</a>
+            <a href="/register" class="btn btn-primary">Register</a>
+        </div>
+    </div>
+</nav>
+
+<section class="hero text-center">
+    <div class="container">
+        <h1>Travel Smarter with CloudBus</h1>
+        <p>Book your bus tickets online. Secure, simple and reliable.</p>
+        <a href="/login" class="btn btn-primary btn-lg">Book Your Journey</a>
+    </div>
+</section>
+
+<section class="container text-center py-5">
+    <h2>Why Choose CloudBus?</h2>
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <h4>Secure Booking</h4>
+            <p>Your booking information stays protected.</p>
+        </div>
+        <div class="col-md-4">
+            <h4>Digital Tickets</h4>
+            <p>Access your tickets whenever you need them.</p>
+        </div>
+        <div class="col-md-4">
+            <h4>Reliable Service</h4>
+            <p>Designed for dependable online booking.</p>
+        </div>
+    </div>
+</section>
+
+<footer class="text-center bg-dark text-white py-3">
+    <p class="mb-0">© 2026 CloudBus | Cloud-Based Bus Booking System</p>
+</footer>
+
+</body>
+</html>

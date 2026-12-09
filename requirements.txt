@@ -1,0 +1,12 @@
+
+Flask
+Flask-SQLAlchemy
+Flask-Login
+Flask-WTF
+Flask-Migrate
+python-dotenv
+psycopg[binary]
+qrcode[pil]
+Pillow
+gunicorn
+email-validator
